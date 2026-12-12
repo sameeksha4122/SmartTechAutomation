@@ -1,18 +1,19 @@
-import React, { useState } from 'react';
-import { Cpu, Menu, Phone, X, MapPin, Clock, ExternalLink } from 'lucide-react';
-import { BUSINESS_INFO } from '../data/smartechData';
+import React, { useState } from "react";
+import { Cpu, Menu, Phone, X, MapPin, Clock, ExternalLink } from "lucide-react";
+import { BUSINESS_INFO } from "../data/smartechData";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navItems = [
-    { label: 'Live Control', href: '#control-lab' },
-    { label: 'Solutions', href: '#solutions' },
-    { label: 'Security', href: '#security' },
-    { label: 'Reviews', href: '#reviews' },
-    { label: 'Visit Us', href: '#contact' },
+    { label: "Live Control", href: "#control-lab" },
+    { label: "Solutions", href: "#solutions" },
+    { label: "Security", href: "#security" },
+    { label: "Reviews", href: "#reviews" },
+    { label: "Visit Us", href: "#contact" },
   ];
 
+  console.log(navItems, "navItems");
   return (
     <>
       <div className="top-strip">
@@ -48,7 +49,11 @@ export default function Navbar() {
 
       <header className="navbar">
         <div className="container navbar__inner">
-          <a href="#top" className="brand" aria-label="SMARTECH AUTOMATION Home">
+          <a
+            href="#top"
+            className="brand"
+            aria-label="SMARTECH AUTOMATION Home"
+          >
             <div className="brand__mark">
               <Cpu size={20} strokeWidth={2} />
             </div>
@@ -79,7 +84,9 @@ export default function Navbar() {
           <button
             type="button"
             className="navbar__menu-btn"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={
+              menuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((prev) => !prev)}
           >
@@ -87,7 +94,7 @@ export default function Navbar() {
           </button>
         </div>
 
-        <div className={`mobile-drawer ${menuOpen ? 'is-open' : ''}`}>
+        <div className={`mobile-drawer ${menuOpen ? "is-open" : ""}`}>
           {navItems.map((item) => (
             <a
               key={item.href}
